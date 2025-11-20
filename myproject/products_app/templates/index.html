@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Список продуктів</h1>
+
+<a class="button" href="{% url 'add_product' %}">+ Додати продукт</a>
+<br><br>
+
+{% for p in products %}
+<div class="product-item">
+    <div>
+        <strong>{{ p.name }}</strong><br>
+        Ціна: <b>{{ p.price }} грн</b>
+    </div>
+    <div class="actions">
+        <a href="{% url 'edit_product' p.id %}" class="button" style="background:#ffa726;">Редагувати</a>
+        <a href="{% url 'delete_product' p.id %}" class="button" style="background:#e57373;">Видалити</a>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
